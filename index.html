@@ -4,12 +4,30 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#e82936">
 <title>CICAN Redbubble Studio — Artwork & SEO, ready to upload</title>
-<meta name="description" content="Prepare artwork for Redbubble products in one batch. Generate product-sized images in a ZIP and create copy-ready listing SEO with CICAN Redbubble Studio.">
+<meta name="description" content="Free Redbubble image resizer and AI artwork SEO generator. Create 55 product-sized PNG files in one ZIP, plus an SEO title, main tag, 14 tags and product description from one artwork upload.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://cicangeorgealin.github.io/CICAN-REDBUBBLE-STUDIO/">
 <meta property="og:title" content="CICAN Redbubble Studio">
 <meta property="og:description" content="One artwork. Product-ready image files. Copy-ready listing SEO.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://cicangeorgealin.github.io/CICAN-REDBUBBLE-STUDIO/">
+<meta property="og:site_name" content="CICAN Redbubble Studio">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="CICAN Redbubble Studio — Free Redbubble Image & SEO Tools">
+<meta name="twitter:description" content="One artwork upload. 55 product image presets in one ZIP and AI-generated listing SEO you can copy and paste.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "CICAN Redbubble Studio",
+  "url": "https://cicangeorgealin.github.io/CICAN-REDBUBBLE-STUDIO/",
+  "applicationCategory": "DesignApplication",
+  "operatingSystem": "Any",
+  "description": "A free browser-based toolkit for preparing Redbubble product image sizes and generating artwork-based listing SEO.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+  "creator": { "@type": "Person", "name": "CICAN GEORGE ALIN" }
+}
+</script>
 <style>
 :root{--red:#e82936;--red2:#bd1826;--ink:#19191d;--muted:#707078;--line:#ececef;--paper:#fff;--soft:#fff4f4;--green:#147d54}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fff;color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,textarea{font:inherit}button{cursor:pointer}.wrap{max-width:1120px;margin:auto;padding:0 24px}
@@ -33,7 +51,7 @@ main{padding:24px 0 80px}.tool{border:1px solid var(--line);border-radius:24px;p
 <div class="actions"><button class="btn primary" id="generate" disabled>Generate all images & download ZIP ↗</button><span class="status" id="imageStatus">Upload your artwork once above; SEO will use the same image.</span><span class="meter" id="selectedCount"></span></div><div class="progress" id="progress"><div id="bar"></div></div>
 <p class="notice">Images are fitted inside each product canvas without stretching. Transparent artwork remains transparent; empty canvas space is transparent. Very large ZIPs may take a little time and device memory. Review each product's placement in Redbubble before publishing.</p>
 </section>
-<section class="tool" id="seo-studio"><div class="toolhead"><div class="number">02</div><div><h2>SEO Studio</h2><p class="sub">Describe your design. Get a title, main tag, 14 extra tags and a product description.</p></div><div class="tagline">DESCRIBE → COPY</div></div>
+<section class="tool" id="seo-studio"><div class="toolhead"><div class="number">02</div><div><h2>SEO Studio</h2><p class="sub">Analyse the same artwork you uploaded once. Get an SEO title, one main tag, exactly 14 extra tags and a product description.</p></div><div class="tagline">DESCRIBE → COPY</div></div>
 <div class="field full"><label for="subject">Optional subject or details</label><input id="subject" placeholder="e.g. A sleepy red panda drinking coffee" maxlength="180"></div>
 <div class="field"><label for="style">Art style</label><input id="style" placeholder="e.g. Cute illustration, vintage"></div>
 <div class="field"><label for="audience">Who might love it?</label><input id="audience" placeholder="e.g. Animal lovers, coffee fans"></div>
@@ -48,7 +66,7 @@ main{padding:24px 0 80px}.tool{border:1px solid var(--line);border-radius:24px;p
 <div class="sectionlabel">14 additional tags</div><div class="output"><div class="content taglist" id="tags"></div><button class="copy" id="copyTags">Copy tags</button></div>
 <div class="sectionlabel">Product description</div><div class="output"><div class="content" id="description"></div><button class="copy" data-copy="description">Copy</button></div>
 <div class="actions"><button class="btn copyall" id="copyAll">Copy all SEO fields</button><span class="status" id="copyStatus"></span></div>
-<p class="notice">SEO suggestions are generated from the details you enter. They are not live Redbubble search-volume data or a guarantee of ranking. Check that every tag accurately describes your artwork.</p>
+<p class="notice">SEO is generated from the visible content of your uploaded artwork, with your optional notes as supporting context. Suggestions are not live search-volume data or a guarantee of ranking. Review every field for accuracy before publishing.</p>
 </div></section>
 </main>
 <footer><div class="wrap foot"><div><b>CICAN REDBUBBLE STUDIO</b><br>Made to make creating listings easier.</div><div>Free to use · <a href="https://buymeacoffee.com/cican" style="color:var(--red);font-weight:800">Buy Me a Coffee ☕</a><br>© <span id="year"></span> CICAN GEORGE ALIN</div></div></footer>
