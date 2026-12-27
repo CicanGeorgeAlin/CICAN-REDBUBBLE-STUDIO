@@ -30,7 +30,10 @@ jobs:
           grep -q "data.append(\"image\",sourceFile)" index.html
           python3 -c 's=open("index.html").read(); assert "<script>" in s and "</script>" in s; open("/tmp/cican-site.js","w").write(s.rsplit("<script>",1)[1].split("</script>",1)[0])'
           node --check /tmp/cican-site.js
-          echo "Website, orientation presets, shared artwork upload and JavaScript syntax validated."
+          node --check worker/index.js
+          grep -q "description.length > 250" worker/index.js
+          grep -q "new Set(allTags).size !== 15" worker/index.js
+          echo "Website scripts, worker syntax, shared upload and Redbubble SEO limits validated."
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload Pages artifact
