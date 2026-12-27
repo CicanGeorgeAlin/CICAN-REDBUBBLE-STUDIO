@@ -2,25 +2,30 @@
 
 **Your art. Every product. Ready to upload.**
 
-A free, browser-based toolkit with two focused tools:
+A free browser-based toolkit with two focused tools:
 
-1. **Image Studio** — upload one PNG, JPG or WebP artwork, create product-sized PNG files from the included 55 product presets, and download the selected files together as a ZIP.
-2. **SEO Studio** — generate a listing title, one main tag, 14 additional tags, and a product description from the artwork details you enter. Copy each field separately or copy everything at once.
+1. **Image Studio** — upload one PNG, JPG or WebP artwork, create product-sized PNG files from 55 included product presets, and download the selected files together as one ZIP.
+2. **SEO Studio** — use the same uploaded artwork for AI vision analysis and generate one listing title, one main tag, exactly 14 additional tags, and one product description. Copy each field separately or copy everything together.
 
-## Use the website
-
-Once GitHub Pages is enabled for this repository (Settings → Pages → Deploy from a branch → `main` / `/(root)`):
+## Website
 
 https://cicangeorgealin.github.io/CICAN-REDBUBBLE-STUDIO/
 
-## Notes
+## Important setup
 
-- Image processing happens locally in the visitor's browser; artwork is not uploaded to a server.
-- ZIP creation uses JSZip from cdnjs, so an internet connection is required when loading the page.
-- The image tool fits the artwork proportionally inside each output canvas; it does not automatically crop or stretch artwork.
-- Product presets are a convenience list and should be checked against Redbubble's current upload guidance before publishing.
-- SEO suggestions are based on the description entered by the user. They are not live search-volume research or a ranking guarantee.
-- Large batch exports can use substantial device memory. If a browser struggles, select fewer products per ZIP.
+Image processing happens locally in the visitor's browser. The AI SEO feature requires the separate Cloudflare Worker in `worker/` to be deployed and configured with an OpenAI API key stored as a Worker secret. The website's SEO endpoint setting must point to that deployed Worker. Never publish an API key in this repository or enter it into the public website.
+
+## Accuracy and limitations
+
+- The artwork is uploaded once in Image Studio; the same selected file is sent to the configured AI Worker for SEO analysis.
+- SEO output is based on visual analysis plus optional user notes. It is not live Redbubble search-volume research and cannot guarantee search rankings or sales.
+- The 55 product presets are a convenience set based on dimensions collected for this project. Check current Redbubble upload requirements before publishing.
+- Large canvases and a 55-file ZIP can use substantial browser memory, especially on phones. A successful GitHub Pages deployment does not prove a full 55-file export works on every device. Test the download on the target device.
+- ZIP generation requires an internet connection to load JSZip from cdnjs.
+
+## Google Search
+
+The repository includes a sitemap and robots.txt for search engine discovery. Add the exact website URL above as a URL-prefix property in Google Search Console, verify ownership using one of Google's offered methods, then submit `https://cicangeorgealin.github.io/CICAN-REDBUBBLE-STUDIO/sitemap.xml`. Indexing and ranking are controlled by Google and are not guaranteed.
 
 ## Support
 
