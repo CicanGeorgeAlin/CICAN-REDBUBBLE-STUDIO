@@ -29,6 +29,10 @@ export default {
       }});
     }
     if (request.method !== "POST") return json({error:"Method not allowed."},405,ALLOWED_ORIGIN);
+    if (!env.SEO_RATE_LIMIT) return json({error:"The service is temporarily unavailable."},503,ALLOWED_ORIGIN);
+    const clientIp = request.headers.get("CF-Connecting-IP") || "unknown";
+    const limit = await env.SEO_RATE_LIMIT.limit({ key: clientIp });
+    if (!limit.success) return json({error:"Too many requests. Please wait a minute and try again."},429,ALLOWED_ORIGIN);
     if (!env.OPENAI_API_KEY) return json({error:"The AI service is not configured yet."},503,ALLOWED_ORIGIN);
 
     try {
