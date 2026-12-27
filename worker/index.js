@@ -83,7 +83,8 @@ export default {
       try { seo = JSON.parse(raw); } catch { return json({error:"The AI returned an unreadable result. Please try again."},502,ALLOWED_ORIGIN); }
       const tags = Array.isArray(seo.tags) ? seo.tags.map(x=>String(x).trim()).filter(Boolean) : [];
       const normalized = tags.map(x=>x.toLowerCase());
-      const mainTag = String(seo.main_tag || "").trim();\n      const allTags = [mainTag, ...tags].map(x=>x.toLowerCase());\n      const title = String(seo.title || "").trim();\n      const description = String(seo.description || "").trim();\n      if (!title || title.length > 80 || !mainTag || !description || description.length > 250 || tags.length !== 14 || new Set(normalized).size !== 14 || new Set(allTags).size !== 15) {
+      const mainTag = String(seo.main_tag || "").trim();
+      const allTags = [mainTag, ...tags].map(x=>x.toLowerCase());\n      const title = String(seo.title || "").trim();\n      const description = String(seo.description || "").trim();\n      if (!title || title.length > 80 || !mainTag || !description || description.length > 250 || tags.length !== 14 || new Set(normalized).size !== 14 || new Set(allTags).size !== 15) {
         return json({error:"The AI result did not meet Redbubble limits (title up to 80 characters, 15 unique tags total, description up to 250 characters). Please try again."},502,ALLOWED_ORIGIN);
       }
       return json({seo:{title,main_tag:mainTag,tags,description}},200,ALLOWED_ORIGIN);
