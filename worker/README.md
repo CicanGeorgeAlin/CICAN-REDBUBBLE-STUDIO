@@ -13,7 +13,7 @@ The public site remains on GitHub Pages. Image-to-SEO runs through a separate Cl
    ```
 3. When prompted for the secret, paste an OpenAI API key created in the OpenAI API dashboard. API usage is billed separately from a ChatGPT subscription. Never commit the key to GitHub or paste it into the website.
 4. Copy the deployed Worker URL (it will look like `https://cican-redbubble-seo.<your-subdomain>.workers.dev`).
-5. Open CICAN Redbubble Studio, paste that Worker URL into **AI service connection**, and save it in your browser if desired. The page currently keeps it in the field only; it is not transmitted except when making the generation request.
+5. Open CICAN Redbubble Studio, paste that Worker URL into **AI service connection**. The page keeps the URL in the field for the current page session; it is sent only with generation requests.
 
 ## Protection and limits
 
