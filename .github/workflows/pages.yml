@@ -26,7 +26,11 @@ jobs:
           grep -q "Image Studio" index.html
           grep -q "SEO Studio" index.html
           grep -q "zip.generateAsync" index.html
-          echo "Website entry point and both tools validated."
+          grep -q "landscape:[9075,6201],portrait:[6201,9075],square:[6000,6000]" index.html
+          grep -q "data.append(\"image\",sourceFile)" index.html
+          python3 -c 'import re; s=open("index.html").read(); m=re.search(r"<script>([\\s\\S]*?)</script>", s); assert m, "inline app script missing"; open("/tmp/cican-site.js","w").write(m.group(1))'
+          node --check /tmp/cican-site.js
+          echo "Website, orientation presets, shared artwork upload and JavaScript syntax validated."
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload Pages artifact
