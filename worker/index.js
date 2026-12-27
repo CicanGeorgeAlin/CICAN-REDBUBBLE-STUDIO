@@ -51,7 +51,7 @@ export default {
       for (let i=0; i<bytes.length; i+=0x8000) binary += String.fromCharCode(...bytes.subarray(i,i+0x8000));
       const dataUrl = "data:" + image.type + ";base64," + btoa(binary);
 
-      const prompt = `You are an expert Redbubble listing writer. Inspect the uploaded artwork image directly. Base every claim on visible evidence; do not invent characters, brands, locations, materials, meanings, or artist credentials. Identify the central subject, visible details, visual style, palette, mood and likely relevant search intent. Optional creator notes (helpful but not guaranteed facts):\n${notes}\n\nReturn a compelling, natural, accurate Redbubble listing as JSON only. Requirements: title under 80 characters and descriptive rather than keyword-stuffed; one concise main tag; exactly 14 additional distinct tags, each relevant to the image, no duplicates or generic filler; one appealing product description of 2-4 sentences, suitable across Redbubble products, with no unsupported claims. Tags should be short searchable phrases. Do not include hashtags. JSON shape: {"title":"...","main_tag":"...","tags":["...14 items..."],"description":"..."}.`;
+      const prompt = `You are an expert Redbubble listing writer. Inspect the uploaded artwork image directly. Base every claim on visible evidence; do not invent characters, brands, locations, materials, meanings, or artist credentials. Identify the central subject, visible details, visual style, palette, mood and likely relevant search intent. Optional creator notes (helpful but not guaranteed facts):\n${notes}\n\nReturn a compelling, natural, accurate Redbubble listing as JSON only. Requirements: title under 80 characters and descriptive rather than keyword-stuffed; one concise main tag; exactly 14 additional distinct tags, each relevant to the image, no duplicates or generic filler; one appealing product description of no more than 250 characters including spaces, suitable across Redbubble products, with no unsupported claims. Redbubble allows up to 15 tags total: the main tag plus exactly 14 additional tags. Tags should be short searchable phrases. Do not include hashtags. JSON shape: {"title":"...","main_tag":"...","tags":["...14 items..."],"description":"..."}.`;
 
       const upstream = await fetch("https://api.openai.com/v1/chat/completions", {
         method: "POST",
@@ -83,10 +83,10 @@ export default {
       try { seo = JSON.parse(raw); } catch { return json({error:"The AI returned an unreadable result. Please try again."},502,ALLOWED_ORIGIN); }
       const tags = Array.isArray(seo.tags) ? seo.tags.map(x=>String(x).trim()).filter(Boolean) : [];
       const normalized = tags.map(x=>x.toLowerCase());
-      if (!seo.title || !seo.main_tag || !seo.description || tags.length !== 14 || new Set(normalized).size !== 14) {
-        return json({error:"The AI did not return 14 unique tags. Please try again."},502,ALLOWED_ORIGIN);
+      const mainTag = String(seo.main_tag || "").trim();\n      const allTags = [mainTag, ...tags].map(x=>x.toLowerCase());\n      const title = String(seo.title || "").trim();\n      const description = String(seo.description || "").trim();\n      if (!title || title.length > 80 || !mainTag || !description || description.length > 250 || tags.length !== 14 || new Set(normalized).size !== 14 || new Set(allTags).size !== 15) {
+        return json({error:"The AI result did not meet Redbubble limits (title up to 80 characters, 15 unique tags total, description up to 250 characters). Please try again."},502,ALLOWED_ORIGIN);
       }
-      return json({seo:{title:String(seo.title).slice(0,100),main_tag:String(seo.main_tag).slice(0,50),tags:tags.map(x=>x.slice(0,50)),description:String(seo.description).slice(0,1800)}},200,ALLOWED_ORIGIN);
+      return json({seo:{title,main_tag:mainTag,tags,description}},200,ALLOWED_ORIGIN);
     } catch (error) {
       return json({error:"Request could not be processed. " + String(error.message || "").slice(0,180)},500,ALLOWED_ORIGIN);
     }
